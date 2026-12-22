@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <meta name="description" content="Reservá tu turno online en Barbería Corrientes. Exclusivo Hombres y Niños · Lunes a Sábados de 15 a 22 hs." />
+  <title>Barbería Corrientes · Turnos Online</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('intro') !== '1' && sessionStorage.getItem('bc_intro_shown_v1') === '1') {
+          document.documentElement.classList.add('skip-intro');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Intro animada Especial Fiestas (se muestra 1 vez por sesión) -->
+  <div id="introSplash" class="intro-splash" role="presentation" aria-label="Presentación de Barbería Corrientes">
+    <div class="intro-snow" aria-hidden="true">
+      <span class="flake f1"></span>
+      <span class="flake f2"></span>
+      <span class="flake f3"></span>
+      <span class="flake f4"></span>
+      <span class="flake f5"></span>
+      <span class="flake f6"></span>
+      <span class="flake f7"></span>
+      <span class="flake f8"></span>
+      <span class="flake f9"></span>
+      <span class="flake f10"></span>
+      <span class="flake f11"></span>
+      <span class="flake f12"></span>
+    </div>
+
+    <div class="intro-stage">
+      <div class="intro-crest">
+        <div class="intro-ring" aria-hidden="true"></div>
+        <div class="intro-logo-circle">
+          <img id="introLogoImg" class="intro-logo-img" src="./assets/img/logo.png" alt="Barbería Corrientes" />
+          <svg id="introLogoFallback" class="intro-logo-fallback hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <line x1="20" y1="4" x2="8.12" y2="15.88" />
+            <line x1="14.47" y1="14.48" x2="20" y2="20" />
+          </svg>
+          <span class="intro-shine" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="intro-divider" aria-hidden="true">
+        <span class="intro-line"></span>
+        <span class="intro-star">✦</span>
+        <span class="intro-line"></span>
+      </div>
+
+      <div class="intro-brand-title">BARBERÍA CORRIENTES</div>
+      <div class="intro-festive-pill">
+        <span class="intro-pill-dot" aria-hidden="true"></span>
+        <span>Especial Fiestas · Turnos Online</span>
+        <span class="intro-pill-dot" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <button id="introSkipBtn" class="intro-skip" type="button">Tocá para omitir</button>
+  </div>
+
+  <!-- Banner de temporada -->
+  <div id="seasonalBanner" class="seasonal-banner">
+    <div class="container seasonal-inner">
+      <span class="seasonal-dot" aria-hidden="true"></span>
+      <span id="seasonalBannerText">Especial Fiestas · Últimos turnos disponibles de lunes a sábados (15 a 22 hs)</span>
+    </div>
+  </div>
+
+  <!-- Header principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button id="btnBrandHome" class="brand" type="button" aria-label="Volver al inicio">
+        <span class="brand-logo-wrap">
+          <img id="headerLogoImg" class="brand-logo-img hidden" src="./assets/img/logo.png" alt="Logo Barbería Corrientes" />
+          <svg id="headerLogoFallback" class="brand-logo-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <line x1="20" y1="4" x2="8.12" y2="15.88" />
+            <line x1="14.47" y1="14.48" x2="20" y2="20" />
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-name">BARBERÍA CORRIENTES</span>
+          <span id="shopStatusPill" class="status-pill status-open">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="shopStatusText">Verificando horario...</span>
+          </span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button id="btnMyBookings" class="btn-my-bookings" type="button">
+          <span>Mis turnos</span>
+          <span id="myBookingsCount" class="badge-count hidden">0</span>
+        </button>
+
+        <nav class="view-switcher" aria-label="Cambiar vista">
+          <button id="btnSwitchClient" class="switch-btn active" type="button">Reservar</button>
+          <button id="btnSwitchAdmin" class="switch-btn" type="button">Panel Dueño</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VISTA CLIENTE -->
+    <section id="clientView" class="view active">
+      <!-- Portada compacta -->
+      <div id="heroSection" class="hero">
+        <img id="heroBgImg" class="hero-bg-img hidden" src="./assets/img/hero-barberia.jpg" alt="" aria-hidden="true" />
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <div class="hero-badges">
+            <span class="chip chip-accent">Exclusivo Hombres y Niños</span>
+            <span class="chip chip-gold">Demo interactiva</span>
+          </div>
+          <h1 class="hero-title">Reservá tu turno en segundos</h1>
+          <p class="hero-subtitle">Elegí servicio, barbero y horario real sin esperar respuesta por WhatsApp. Confía en las manos de nuestros barberos.</p>
+          <div class="hero-cta-row">
+            <button id="btnHeroBook" class="btn btn-primary btn-lg" type="button">Empezar reserva</button>
+            <button id="btnHeroGallery" class="btn btn-secondary btn-lg" type="button">Ver info y reseñas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wizard paso a paso -->
+      <section id="bookingSection" class="section wizard-section">
+        <div class="container wizard-shell">
+          <div class="wizard-card">
+            <div class="wizard-topbar">
+              <button id="wizardBackBtn" class="wizard-back hidden" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                <span>Atrás</span>
+              </button>
+              <span id="wizardStepMeta" class="wizard-meta">1 de 4 · Barbería</span>
+            </div>
+
+            <h2 id="wizardQuestion" class="wizard-title">¿Qué querés reservar?</h2>
+
+            <div id="wizardProgress" class="wizard-progress" aria-hidden="true">
+              <span class="progress-seg active"></span>
+              <span class="progress-seg"></span>
+              <span class="progress-seg"></span>
+              <span class="progress-seg"></span>
+            </div>
+
+            <div id="wizardStepBody" class="wizard-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destacadas -->
+      <section id="highlightsSection" class="section section-compact">
+        <div class="container wizard-shell">
+          <div class="section-head">
+            <h3>Conocé Barbería Corrientes</h3>
+            <span class="muted small">Tocá cada ícono</span>
+          </div>
+          <div id="highlightsGrid" class="highlights-row"></div>
+          <div class="mini-info-card mt-16">
+            <div><strong>Horarios:</strong> Lunes a Sábados de 15:00 a 22:00 hs · Domingos cerrado.</div>
+            <div><strong>Dirección:</strong> Calle Las Heras, Corrientes Capital (altura y mapa exacto al activar).</div>
+            <div><strong>Contacto:</strong> 3794-032431 · Instagram: @barberiacorrientesok · Facebook: Barbería Corrientes.</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VISTA PANEL DUEÑO (DEMO) -->
+    <section id="adminView" class="view">
+      <div class="container section">
+        <div class="admin-banner-header">
+          <div>
+            <span class="chip chip-gold">Vista previa · Panel privado del dueño</span>
+            <h2 class="mt-8">Panel de Gestión</h2>
+            <p class="muted small">Los cambios y turnos se guardan localmente en este dispositivo para la demo. En la versión activa se protege con clave y se sincroniza en vivo.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Turnos hoy</div>
+            <div id="kpiTodayCount" class="kpi-value">0</div>
+            <div class="kpi-sub">Activos en agenda</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ingresos estimados hoy</div>
+            <div id="kpiTodayRevenue" class="kpi-value">$0</div>
+            <div class="kpi-sub">Confirmados + atendidos</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Próximos confirmados</div>
+            <div id="kpiUpcomingCount" class="kpi-value">0</div>
+            <div class="kpi-sub">Hoy en adelante</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cancelados / Ausentes</div>
+            <div id="kpiCanceledCount" class="kpi-value">0</div>
+            <div class="kpi-sub">Control de ausentismo</div>
+          </div>
+        </div>
+
+        <div id="adminTabs" class="admin-tabs" role="tablist">
+          <button class="admin-tab-btn active" type="button" data-tab="agenda">Agenda</button>
+          <button class="admin-tab-btn" type="button" data-tab="manual">Cargar turno</button>
+          <button class="admin-tab-btn" type="button" data-tab="settings">Bloqueos y ajustes</button>
+          <button class="admin-tab-btn" type="button" data-tab="services">Servicios y precios</button>
+          <button class="admin-tab-btn" type="button" data-tab="demo">Plan y Demo</button>
+        </div>
+
+        <!-- Tab Agenda -->
+        <div id="panel-agenda" class="admin-panel active">
+          <div class="card mb-16">
+            <div class="toolbar">
+              <div class="form-group">
+                <label for="filterDate">Filtrar por día</label>
+                <input id="filterDate" type="date" />
+              </div>
+              <div class="form-group">
+                <label for="filterStatus">Estado</label>
+                <select id="filterStatus">
+                  <option value="all">Todos los estados</option>
+                  <option value="confirmado">Confirmados</option>
+                  <option value="atendido">Atendidos</option>
+                  <option value="no_asistio">No asistió</option>
+                  <option value="cancelado">Cancelados</option>
+                </select>
+              </div>
+              <div class="form-actions-span">
+                <button id="btnClearFilters" class="btn btn-secondary btn-block" type="button">Ver todos</button>
+              </div>
+            </div>
+          </div>
+          <div id="adminAppointmentsList" class="appointments-list"></div>
+        </div>
+
+        <!-- Tab Manual -->
+        <div id="panel-manual" class="admin-panel">
+          <div class="card">
+            <h3 class="mb-12">Cargar turno manual (WhatsApp / presencial)</h3>
+            <form id="manualBookingForm" class="form-grid">
+              <div class="form-group">
+                <label for="manualName">Nombre del cliente</label>
+                <input id="manualName" type="text" placeholder="Ej: Lucas Gómez" required />
+              </div>
+              <div class="form-group">
+                <label for="manualPhone">Teléfono</label>
+                <input id="manualPhone" type="tel" placeholder="Ej: 3794123456" required />
+              </div>
+              <div class="form-group">
+                <label for="manualService">Servicio</label>
+                <select id="manualService" required></select>
+              </div>
+              <div class="form-group">
+                <label for="manualBarber">Barbero</label>
+                <select id="manualBarber" required></select>
+              </div>
+              <div class="form-group">
+                <label for="manualDate">Fecha</label>
+                <input id="manualDate" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="manualTime">Horario</label>
+                <select id="manualTime" required></select>
+              </div>
+              <div class="form-group span-full">
+                <label for="manualNote">Nota interna (opcional)</label>
+                <input id="manualNote" type="text" placeholder="Ej: Cliente habitual, turno escolar" />
+              </div>
+              <div class="span-full">
+                <button class="btn btn-primary btn-lg" type="submit">Agendar turno</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab Ajustes -->
+        <div id="panel-settings" class="admin-panel">
+          <div class="two-col-grid">
+            <div class="card">
+              <h3 class="mb-12">Controles rápidos</h3>
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <div>
+                    <strong>Banner de temporada</strong>
+                    <div class="muted small">Mostrar franja superior roja de Fiestas / promos</div>
+                  </div>
+                  <input id="toggleSeasonalBanner" type="checkbox" />
+                </label>
+                <label class="toggle-row">
+                  <div>
+                    <strong>Pausar reservas hoy</strong>
+                    <div class="muted small">Marca el local como cerrado temporalmente</div>
+                  </div>
+                  <input id="toggleForceClosed" type="checkbox" />
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="mb-12">Bloquear día u horario</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="blockDate">Fecha</label>
+                  <input id="blockDate" type="date" />
+                </div>
+                <div class="form-group">
+                  <label for="blockBarber">Barbero</label>
+                  <select id="blockBarber"></select>
+                </div>
+                <div class="form-group">
+                  <label for="blockTime">Horario o día completo</label>
+                  <select id="blockTime"></select>
+                </div>
+                <div class="form-group">
+                  <label for="blockReason">Motivo</label>
+                  <input id="blockReason" type="text" placeholder="Ej: Trámite, feriado" />
+                </div>
+                <div class="span-full">
+                  <button id="btnAddBlock" class="btn btn-warning btn-block" type="button">Bloquear horario</button>
+                </div>
+              </div>
+              <div id="blockedSlotsList" class="blocked-list mt-16"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Servicios -->
+        <div id="panel-services" class="admin-panel">
+          <div class="card">
+            <div class="section-head mb-12">
+              <div>
+                <h3>Servicios y precios</h3>
+                <p class="muted small">Editá valores, duración o pausá un servicio. Al guardar se actualiza el turnero.</p>
+              </div>
+              <button id="btnAddService" class="btn btn-secondary btn-sm" type="button">+ Nuevo servicio</button>
+            </div>
+            <div id="adminServicesList" class="admin-services-list"></div>
+            <div class="mt-16">
+              <button id="btnSaveServices" class="btn btn-primary" type="button">Guardar cambios</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Plan y Demo -->
+        <div id="panel-demo" class="admin-panel">
+          <div class="two-col-grid">
+            <div class="card">
+              <h3 class="mb-12">Qué incluye la versión activa</h3>
+              <ul class="checklist">
+                <li>Link permanente y código QR listo para imprimir en mostrador e Instagram</li>
+                <li>Panel privado protegido con usuario y clave en tiempo real</li>
+                <li>Agenda sincronizada entre todos los celulares del equipo</li>
+                <li>Bloqueos de emergencia, edición de precios y carga manual</li>
+                <li>Actualización estética mensual (Navidad, Fiestas, combos, sorteos)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="mb-12">Reiniciar demo</h3>
+              <p class="muted small mb-16">Restaura las fotos de servicios, precios iniciales y turnos de ejemplo en este dispositivo.</p>
+              <button id="btnResetDemo" class="btn btn-danger" type="button">Restablecer demo inicial</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Barbería Corrientes</strong> · @barberiacorrientesok</span>
+      <span>Demo desarrollada por <strong>Nodo Digital</strong></span>
+    </div>
+  </footer>
+
+  <!-- Barra fija inferior del wizard -->
+  <div id="wizardBottomBar" class="wizard-bottom-bar">
+    <div class="wizard-bottom-inner">
+      <div class="wizard-bottom-total-wrap">
+        <span id="wizardBottomLabel" class="wizard-bottom-label">TOTAL</span>
+        <strong id="wizardBottomTotal" class="wizard-bottom-total">$10.000</strong>
+        <span id="wizardBottomSub" class="wizard-bottom-sub">Elegí un servicio para avanzar</span>
+      </div>
+      <button id="wizardBottomCta" class="btn btn-primary wizard-bottom-cta" type="button">Continuar</button>
+    </div>
+  </div>
+
+  <!-- Modal reutilizable -->
+  <div id="appModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Título</h3>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
